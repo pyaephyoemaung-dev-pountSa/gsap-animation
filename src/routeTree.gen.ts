@@ -10,33 +10,78 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AnimationControlCallbackIndexRouteImport } from './routes/animation/control-callback/index'
+import { Route as AnimationFirstanimationIndexRouteImport } from './routes/animation/firstanimation/index'
+import { Route as AnimationStaggerIndexRouteImport } from './routes/animation/stagger/index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AnimationControlCallbackIndexRoute =
+  AnimationControlCallbackIndexRouteImport.update({
+    id: '/animation/control-callback/',
+    path: '/animation/control-callback/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AnimationFirstanimationIndexRoute =
+  AnimationFirstanimationIndexRouteImport.update({
+    id: '/animation/firstanimation/',
+    path: '/animation/firstanimation/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AnimationStaggerIndexRoute = AnimationStaggerIndexRouteImport.update({
+  id: '/animation/stagger/',
+  path: '/animation/stagger/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/animation/control-callback/': typeof AnimationControlCallbackIndexRoute
+  '/animation/firstanimation/': typeof AnimationFirstanimationIndexRoute
+  '/animation/stagger/': typeof AnimationStaggerIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/animation/control-callback': typeof AnimationControlCallbackIndexRoute
+  '/animation/firstanimation': typeof AnimationFirstanimationIndexRoute
+  '/animation/stagger': typeof AnimationStaggerIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/animation/control-callback/': typeof AnimationControlCallbackIndexRoute
+  '/animation/firstanimation/': typeof AnimationFirstanimationIndexRoute
+  '/animation/stagger/': typeof AnimationStaggerIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/animation/control-callback/'
+    | '/animation/firstanimation/'
+    | '/animation/stagger/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/animation/control-callback'
+    | '/animation/firstanimation'
+    | '/animation/stagger'
+  id:
+    | '__root__'
+    | '/'
+    | '/animation/control-callback/'
+    | '/animation/firstanimation/'
+    | '/animation/stagger/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AnimationControlCallbackIndexRoute: typeof AnimationControlCallbackIndexRoute
+  AnimationFirstanimationIndexRoute: typeof AnimationFirstanimationIndexRoute
+  AnimationStaggerIndexRoute: typeof AnimationStaggerIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +93,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/animation/control-callback/': {
+      id: '/animation/control-callback/'
+      path: '/animation/control-callback'
+      fullPath: '/animation/control-callback/'
+      preLoaderRoute: typeof AnimationControlCallbackIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/animation/firstanimation/': {
+      id: '/animation/firstanimation/'
+      path: '/animation/firstanimation'
+      fullPath: '/animation/firstanimation/'
+      preLoaderRoute: typeof AnimationFirstanimationIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/animation/stagger/': {
+      id: '/animation/stagger/'
+      path: '/animation/stagger'
+      fullPath: '/animation/stagger/'
+      preLoaderRoute: typeof AnimationStaggerIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AnimationControlCallbackIndexRoute: AnimationControlCallbackIndexRoute,
+  AnimationFirstanimationIndexRoute: AnimationFirstanimationIndexRoute,
+  AnimationStaggerIndexRoute: AnimationStaggerIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
