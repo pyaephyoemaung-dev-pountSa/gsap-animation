@@ -1,0 +1,4 @@
+○ bluetooth.service - Bluetooth service
+     Loaded: loaded (]8;;file://pyae-phyoe-maung-Inspiron-15-3511/usr/lib/systemd/system/bluetooth.service\/usr/lib/systemd/system/bluetooth.service]8;;\; [0;1;32menabled[0m; preset: [0;1;32menabled[0m)
+     Active: inactive (dead)
+       Docs: ]8;;man:bluetoothd(8)\man:bluetoothd(8)]8;;\

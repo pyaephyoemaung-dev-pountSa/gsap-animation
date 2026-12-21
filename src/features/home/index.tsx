@@ -114,6 +114,9 @@ export const HomePage = () => {
         <div id='one' className="bg-pink-400 rounded-md flex w-2xs h-13 hover:text-amber-50 hover:w-87.5 hover:h-18 hover:transition-all hover:space-y-6 items-center justify-center">
           <Link to='/animation/stagger'>Stagger</Link>
         </div>
+        <div id='one' className="bg-green-400 rounded-md flex w-2xs h-13 hover:text-amber-50 hover:w-87.5 hover:h-18 hover:transition-all hover:space-y-6 items-center justify-center">
+          <Link to='/animation/hole-jump'>Hole-jump</Link>
+        </div>
       </div>
     </>
   )

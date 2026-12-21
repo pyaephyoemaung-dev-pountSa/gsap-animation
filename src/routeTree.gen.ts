@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AnimationControlCallbackIndexRouteImport } from './routes/animation/control-callback/index'
 import { Route as AnimationFirstanimationIndexRouteImport } from './routes/animation/firstanimation/index'
+import { Route as AnimationHoleJumpIndexRouteImport } from './routes/animation/hole-jump/index'
 import { Route as AnimationStaggerIndexRouteImport } from './routes/animation/stagger/index'
 
 const IndexRoute = IndexRouteImport.update({
@@ -31,6 +32,11 @@ const AnimationFirstanimationIndexRoute =
     path: '/animation/firstanimation/',
     getParentRoute: () => rootRouteImport,
   } as any)
+const AnimationHoleJumpIndexRoute = AnimationHoleJumpIndexRouteImport.update({
+  id: '/animation/hole-jump/',
+  path: '/animation/hole-jump/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AnimationStaggerIndexRoute = AnimationStaggerIndexRouteImport.update({
   id: '/animation/stagger/',
   path: '/animation/stagger/',
@@ -41,12 +47,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/animation/control-callback/': typeof AnimationControlCallbackIndexRoute
   '/animation/firstanimation/': typeof AnimationFirstanimationIndexRoute
+  '/animation/hole-jump/': typeof AnimationHoleJumpIndexRoute
   '/animation/stagger/': typeof AnimationStaggerIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/animation/control-callback': typeof AnimationControlCallbackIndexRoute
   '/animation/firstanimation': typeof AnimationFirstanimationIndexRoute
+  '/animation/hole-jump': typeof AnimationHoleJumpIndexRoute
   '/animation/stagger': typeof AnimationStaggerIndexRoute
 }
 export interface FileRoutesById {
@@ -54,6 +62,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/animation/control-callback/': typeof AnimationControlCallbackIndexRoute
   '/animation/firstanimation/': typeof AnimationFirstanimationIndexRoute
+  '/animation/hole-jump/': typeof AnimationHoleJumpIndexRoute
   '/animation/stagger/': typeof AnimationStaggerIndexRoute
 }
 export interface FileRouteTypes {
@@ -62,18 +71,21 @@ export interface FileRouteTypes {
     | '/'
     | '/animation/control-callback/'
     | '/animation/firstanimation/'
+    | '/animation/hole-jump/'
     | '/animation/stagger/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/animation/control-callback'
     | '/animation/firstanimation'
+    | '/animation/hole-jump'
     | '/animation/stagger'
   id:
     | '__root__'
     | '/'
     | '/animation/control-callback/'
     | '/animation/firstanimation/'
+    | '/animation/hole-jump/'
     | '/animation/stagger/'
   fileRoutesById: FileRoutesById
 }
@@ -81,6 +93,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AnimationControlCallbackIndexRoute: typeof AnimationControlCallbackIndexRoute
   AnimationFirstanimationIndexRoute: typeof AnimationFirstanimationIndexRoute
+  AnimationHoleJumpIndexRoute: typeof AnimationHoleJumpIndexRoute
   AnimationStaggerIndexRoute: typeof AnimationStaggerIndexRoute
 }
 
@@ -107,6 +120,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AnimationFirstanimationIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/animation/hole-jump/': {
+      id: '/animation/hole-jump/'
+      path: '/animation/hole-jump'
+      fullPath: '/animation/hole-jump/'
+      preLoaderRoute: typeof AnimationHoleJumpIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/animation/stagger/': {
       id: '/animation/stagger/'
       path: '/animation/stagger'
@@ -121,6 +141,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AnimationControlCallbackIndexRoute: AnimationControlCallbackIndexRoute,
   AnimationFirstanimationIndexRoute: AnimationFirstanimationIndexRoute,
+  AnimationHoleJumpIndexRoute: AnimationHoleJumpIndexRoute,
   AnimationStaggerIndexRoute: AnimationStaggerIndexRoute,
 }
 export const routeTree = rootRouteImport
